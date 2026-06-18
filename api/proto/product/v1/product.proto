@@ -1,0 +1,73 @@
+syntax = "proto3"
+
+package product.v1
+
+option go_package = "github.com/lipkerton/gRPC_go/api/gen/go/product/v1;productv1";
+
+import "google/protobuf/timestamp.proto";
+
+service ProductService {
+    rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+    rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+    rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+    rpc UpdateProduct(UpdateProductRequest) returns (UpdateProductResponse);
+    rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+}
+
+message Product {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    int64 price_cents = 4;
+    string currency = 5;
+    bool is_active = 6;
+    google.protobuf.Timestamp created_at = 7;
+    google.protobuf.Timestamp updated_at = 8;
+}
+
+message CreateProductRequest {
+    string name = 1;
+    string description = 2;
+    int64 price_cents = 3;
+    string currency = 4;
+}
+
+message CreateProductRequest {
+    Product product = 1;
+}
+
+message GetProductRequest {
+    string id = 1;
+}
+
+message GetProductResponse {
+    Product product = 1;
+}
+
+message ListProductsRequest {
+    int32 limit = 1;
+    int32 offset = 2;
+}
+
+message ListProductsResponse {
+    repeated Product products = 1;
+}
+
+message UpdateProductRequest {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    int64 price_cents = 4;
+    string currency = 5;
+    bool is_active = 6;
+}
+
+message UpdateProductResponse {
+    Product product = 1;
+}
+
+message DeleteProductRequest {
+    string id = 1;
+}
+
+message DeleteProductResponse {}
